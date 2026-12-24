@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Dağa söyle</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bir cümle yaz, kuş diliyle ıslıklansın, ezgisi dağ sırtı olsun.">
+<meta property="og:title" content="Dağa söyle"><meta property="og:description" content="Bir cümle yaz, kuş diliyle ıslıklansın, ezgisi dağ sırtı olsun."><meta property="og:type" content="website"><meta property="og:url" content="https://mihriman.github.io/daga-soyle/"><meta property="og:image" content="https://mihriman.github.io/daga-soyle/art/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc98f" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#071d24" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dağa söyle"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="art/simge-192.png"><link rel="apple-touch-icon" href="art/simge-180.png">
+<style>
+@font-face{font-family:Kufam;font-weight:400 900;font-display:swap;src:url(art/kufam-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Kufam;font-weight:400 900;font-display:swap;src:url(art/kufam-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--ink:#0c3426;--dawn:#ffdfb8;--step:#0f5a3e;--hill:#0b3a2a;--red:#cf1f3c;--cloth:#b3142f;--onink:#fff}
+@supports(color:light-dark(#000,#fff)){:root{color-scheme:light dark;--onink:light-dark(#fff,#0c3426);--ink:light-dark(#0c3426,#eaf3e4);--dawn:light-dark(#ffdfb8,#0e2f2b);--step:light-dark(#0f5a3e,#3f9a74);--hill:light-dark(#0b3a2a,#04190f);--cloth:light-dark(#b3142f,#7d0f22)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hill);color:#fff;font:16px/1.55 Kufam,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800;text-wrap:balance}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:500}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+#scene{position:relative;height:clamp(430px,68vh,700px);background:var(--dawn)}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#top{position:absolute;inset:0 0 auto;padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;align-items:flex-start;color:var(--ink);pointer-events:none}
+#top p{max-width:44ch;margin-top:8px}
+#lang{pointer-events:auto;background:var(--ink);color:var(--onink);flex:none}
+#desk{padding:18px max(5vw,16px) 40px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+#say{flex:1 1 260px;min-height:54px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#0c3426;font-size:18px}
+.go{background:var(--red);color:#fff;font-weight:700;min-height:54px;padding-inline:26px}
+#gloss{margin-top:10px}#msg{min-height:26px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.soft{background:#ffffff1f}
+#tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;margin-top:20px}
+#tools label,#tools h3{display:block;font-size:16px;font-weight:700;margin:0 0 8px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+#ladder{background:var(--dawn);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 56px;align-items:end}
+.two p{max-width:58ch}
+#steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;height:300px;margin-top:28px}
+#steps button{border-radius:0;padding:10px 0;background:var(--step);color:#fff;font-size:clamp(24px,4vw,40px);font-weight:800;display:flex;justify-content:center;align-items:flex-start;line-height:1}
+#steps button:first-child{border-radius:14px 0 0 0}
+#steps button.on{background:var(--red)}
+#cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:32px}
+#cons button{display:block;width:100%;text-align:left;background:none;padding:0;border-radius:0;font-weight:400}
+#cons b{font-size:24px;display:block}
+#cons svg{width:100%;height:90px;display:block;fill:var(--step)}
+#game{background:var(--cloth)}
+#live{height:96px;margin-top:24px;border-bottom:2px solid #ffffff59}#live svg{display:block;width:100%;height:94px;fill:none;stroke:#fff;stroke-width:4}#live path{vector-effect:non-scaling-stroke}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:24px 0 16px}
+#opts button{background:#fff;color:#3d0610;padding:16px 16px 0;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+#opts b{font-size:19px;display:block;line-height:1.25}#opts small{font-size:14px}
+#opts svg{display:block;height:84px;width:calc(100% + 32px);margin:6px -16px 0;fill:#d9b9b4}
+#opts .yes svg{fill:#0f5a3e}#opts .no{opacity:.72}
+#opts em{font-style:normal;font-weight:700;min-height:24px;display:block}
+.white{background:#fff;color:#8d1025;font-weight:700;min-height:54px;padding-inline:24px}
+#facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:28px 0 0}
+#facts dt{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+#facts dd{margin:8px 0 0;max-width:32ch}
+#facts a{color:#ffd9a6}
+#note{margin-top:36px;max-width:68ch;font-size:15px}
+svg{overflow:hidden}
+#msg,.soft{overflow-wrap:anywhere}#list button{max-width:100%}button:disabled{opacity:.45;cursor:default}
+#top :focus-visible,#ladder :focus-visible{outline-color:var(--ink)}
+@media(hover:hover){.go:hover{background:#b3142f}.soft:hover:enabled{background:#ffffff38}#steps button:hover{background:var(--red)}#cons button:hover svg{fill:var(--red)}}
+#add{background:var(--dawn);color:var(--ink)}#add h3{margin:0 0 4px;font-size:20px}#add .two{align-items:start;margin-top:24px}
+#add button{background:var(--red);color:#fff;font-weight:700;margin-top:12px}
+@media(display-mode:standalone){#add{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="scene">
+<canvas id="cv" role="img"></canvas>
+<div id="top"><div><h1 data-en="Tell the mountain">Dağa söyle</h1><p data-en="In Türkiye’s Black Sea mountains, people whistle whole sentences across valleys. Type one, hear it, and watch its melody become a ridge.">Karadeniz’de insanlar vadinin karşısına ıslıkla cümle kurar. Bir cümle yaz, duy, ezgisi dağ sırtı olsun.</p></div><button id="lang" type="button">English</button></div>
+</section>
+<section id="desk"><div class="in">
+<form id="f"><input id="say" maxlength="44" autocomplete="off" value="Yağmur geliyor, eve dön"><button class="go" id="go" type="button" data-en="Whistle it">Islıkla</button></form>
+<p id="gloss"></p><p id="msg" role="status"></p>
+<div id="tools">
+<div><label for="km"><span data-en="Listener’s distance: ">Dinleyen ne kadar uzakta: </span><output id="kmo"></output></label><input id="km" type="range" min="0.1" max="5" step="0.1" value="0.8"><p id="late"></p></div>
+<div><h3 data-en="Ridges on the mountain, nearest first">Dağdaki sırtlar, en yakından uzağa</h3><div class="row" id="list"></div>
+<div class="row" style="margin-top:12px"><button class="soft" id="all" type="button" data-en="Hear the whole mountain">Bütün dağı dinle</button><button class="soft" id="undo" type="button" data-en="Remove the nearest">En yakını kaldır</button><button class="soft" id="stop" type="button" data-en="Stop">Durdur</button><button class="soft" id="share" type="button" data-en="Send this sentence to someone">Bu cümleyi birine gönder</button></div></div>
+</div></div></section>
+</main>
+<section class="band" id="ladder"><div class="in">
+<div class="two"><h2 data-en="Eight vowels, four heights">Sekiz ünlü, dört yükseklik</h2><p data-en="In the village of Kuşköy, in Giresun, this is called kuş dili, “bird language”. The words and grammar stay Turkish. Only the voice is replaced by a whistle. The vowels fall into four pitch groups, and neighbours blur together, so listeners lean on context. Tap a step to hear it.">Giresun’un Kuşköy köyünde buna kuş dili denir. Sözcükler ve dilbilgisi Türkçe kalır, yalnız sesin yerini ıslık alır. Ünlüler dört perde grubuna ayrılır. Komşu olanlar birbirine karışır, dinleyen anlamı cümleden çıkarır. Basamağa dokun, duy.</p></div>
+<div id="steps" lang="tr"></div>
+<div id="cons"></div>
+</div></section>
+<section class="band" id="game"><div class="in">
+<div class="two"><h2 data-en="You are on the far slope. What did they say?">Karşı yamaçtasın. Ne dediler?</h2><p data-en="Listen, then match the melody to a sentence. Follow where it rises and falls. No Turkish needed.">Dinle, sonra ezgiyi cümleyle eşleştir. Sesin nerede yükselip alçaldığını izle.</p></div>
+<div id="live" aria-hidden="true"></div><div id="opts"></div>
+<div class="row"><button class="white" id="hear" type="button" data-en="Listen">Dinle</button><button class="soft" id="hint" type="button" data-en="Show the ridges">Sırtları göster</button><button class="soft" id="next" type="button" data-en="Next whistle">Sıradaki ıslık</button><span id="score" role="status"></span></div>
+</div></section>
+<section class="band" id="add"><div class="in">
+<h2 data-en="Keep it on your phone">Telefonunda dursun</h2>
+<div class="two">
+<div><h3>Android</h3><p data-en="Open this page in Chrome. Tap the three dots, then Add to Home screen.">Sayfayı Chrome’da aç. Üç noktaya dokun, Ana ekrana ekle’yi seç.</p><button id="put" type="button" hidden data-en="Add to Home screen">Ana ekrana ekle</button></div>
+<div><h3>iPhone</h3><p data-en="Open this page in Safari. Tap Share, then Add to Home Screen.">Sayfayı Safari’de aç. Paylaş’a dokun, Ana Ekrana Ekle’yi seç.</p></div>
+</div>
+<p style="margin-top:20px" data-en="After the first visit it opens without internet too. Your sentences stay on your own device.">İlk açılıştan sonra internet yokken de açılır. Yazdığın cümleler kendi cihazında kalır.</p>
+</div></section>
+<section class="band" id="facts"><div class="in">
+<h2 data-en="People still speak this way">Bu dil hâlâ konuşuluyor</h2>
+<dl>
+<div><dt data-en="10,000">10.000</dt><dd><span data-en="people use and understand it, by UNESCO’s estimate, mostly in Çanakçı district, Giresun. ">kişi, UNESCO’nun tahminine göre bu dili kullanıyor ve anlıyor. Çoğu Giresun’un Çanakçı ilçesinde. </span><a href="https://www.hurriyetdailynews.com/un-moves-to-protect-whistled-bird-language-in-turkeys-black-sea-region-123671">Hürriyet Daily News</a></dd></div>
+<div><dt>5 km</dt><dd><span data-en="is the longest reach usually reported for a whistle here. ">burada bir ıslık için anlatılan en uzun menzil. </span><a href="https://dailysabah.com/life/2017/11/29/whistle-language-of-black-sea-nominee-for-unesco">Daily Sabah</a></dd></div>
+<div><dt>2017</dt><dd><span data-en="is when UNESCO listed it as heritage in need of urgent safeguarding. ">yılında UNESCO onu acil korunması gereken miras listesine aldı. </span><a href="https://ich.unesco.org/en/usl/whistled-language-00658">UNESCO</a></dd></div>
+<div><dt>31</dt><dd><span data-en="people took a listening test in a 2015 study. Spoken Turkish leaned on the left half of the brain. With whistled Turkish, the two halves were balanced. ">kişi 2015’te bir dinleme deneyine katıldı. Konuşulan Türkçede beynin sol yarısı öne çıktı, ıslıkta iki yarının payı dengelendi. </span><a href="https://www.sciencedaily.com/releases/2015/08/150817131955.htm">ScienceDaily</a></dd></div>
+</dl>
+<p id="note"><span data-en="The whistle here is a simplified computer model, not a recording. The four vowel groups follow Julien Meyer’s research. The exact pitches, the timing and the consonant shapes are approximations, and a real whistler would sound different. Other languages are read letter by letter, as if they were Turkish. ">Buradaki ıslık kayıt değil, basitleştirilmiş bir bilgisayar modeli. Ünlülerin dört grubu Julien Meyer’in araştırmasına dayanıyor. Kesin perdeler, süreler ve ünsüzlerin biçimi yaklaşık. Kuş dilini gerçekten konuşan biri farklı duyulur. Başka dillerdeki yazılar da Türkçeymiş gibi harf harf okunur. </span><a href="https://halshs.archives-ouvertes.fr/halshs-00167130v1">Meyer 2007</a></p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)'), night=matchMedia('(prefers-color-scheme:dark)');
+let lang=(navigator.language||'').startsWith('tr')?'tr':'en';
+try{lang=localStorage.getItem('daga-lang')||lang}catch{}
+const T=(tr,en)=>lang==='tr'?tr:en;
+
+/* ---- text to whistle ---- */
+// Order and the four groups (i / ü ı / e ö u / a o) after Meyer; the Hz values are approximations.
+const V={i:2900,'ü':2470,'ı':2390,e:2060,'ö':1970,u:1880,a:1470,o:1360};
+const LOW=1250,HIGH=2750;
+// [where the pitch heads, loudness at the middle, seconds]; null = stays near its neighbours
+const C={p:[LOW,0,.085],b:[LOW,0,.07],m:[LOW,.5,.08],f:[LOW,.22,.09],v:[LOW,.4,.07],
+ t:[HIGH,0,.085],d:[HIGH,0,.07],n:[HIGH,.5,.08],s:[HIGH,.18,.1],z:[HIGH,.3,.09],l:[2450,.6,.07],r:[2450,.35,.06],
+ 'ş':[HIGH,.18,.1],j:[HIGH,.3,.09],'ç':[HIGH,0,.1],c:[HIGH,0,.085],y:[2850,.75,.07],k:[null,0,.085],g:[null,0,.07],h:[null,.2,.08]};
+const SR=22050, STEP=.005;
+const clean=s=>s.toLocaleLowerCase(/[ığşİ]/.test(s)||lang==='tr'?'tr':'en').normalize('NFC').replace(/[âàáä]/g,'a').replace(/[îíï]/g,'i').replace(/[ûú]/g,'u').replace(/[éèê]/g,'e').replace(/[óô]/g,'o').replace(/ñ/g,'n').replace(/q/g,'k').replace(/w/g,'v').replace(/x/g,'ks');
+function contour(text){
+  const cs=[...clean(text)], keys=[], marks=[]; let t=.02, last=1900;
+  const nextV=i=>{for(let j=i+1;j<cs.length&&j<i+4;j++)if(V[cs[j]])return V[cs[j]];return last};
+  cs.forEach((c,i)=>{
+    if(V[c]){const end=!V[cs[i+1]]&&!C[cs[i+1]]&&cs[i+1]!=='ğ', d=end?.24:.165, f=V[c];
+      keys.push([t+d*.28,f,1],[t+d*.78,end?f*.97:f,1]);marks.push([c,t+d/2]);t+=d;last=f}
+    else if(c==='ğ'){if(keys.length){keys.push([t+.08,last,.9]);marks.push([c,t+.04]);t+=.09}}
+    else if(C[c]){const [f,a,d]=C[c], around=(last+nextV(i))/2, g=f===null?around*1.05:mix(around,f,.6);
+      if(a===0)keys.push([t+d*.1,g,.55],[t+d*.3,g,0],[t+d*.8,g,0]);else keys.push([t+d*.5,g,a]);marks.push([c,t+d/2]);t+=d}
+    else if(/[\s,.!?;:-]/.test(c)&&keys.length&&keys.at(-1)[2]!==-1){keys.push([t+.03,last,0],[t+.13,last,-1]);t+=/\s/.test(c)?.15:.12}
+  });
+  if(!marks.some(m=>V[m[0]]||C[m[0]]))return null;
+  const dur=t+.08,n=Math.ceil(dur/STEP),F=new Float32Array(n),A=new Float32Array(n),H=new Float32Array(n);
+  keys.unshift([0,keys[0][1],0]);keys.push([dur,last*.96,0]);
+  for(let i=0,k=0;i<n;i++){const x=i*STEP;while(k<keys.length-2&&x>=keys[k+1][0])k++;
+    const p=keys[k],q=keys[k+1],u=clamp((x-p[0])/Math.max(.001,q[0]-p[0]),0,1),s=u*u*(3-2*u);
+    F[i]=mix(p[1],q[1],s);A[i]=mix(Math.max(0,p[2]),Math.max(0,q[2]),s)}
+  for(let i=0;i<n;i++){let s=0,w=0;for(let j=-7;j<=7;j++){const q=clamp(i+j,0,n-1),g=8-Math.abs(j);s+=g*((F[q]-1150)/1850)*(.5+.5*Math.sqrt(A[q]));w+=g}H[i]=clamp(s/w,.02,1)}
+  return{text,dur,F,A,H,marks};
+}
+/* ---- sound ---- */
+let ac,play=null,queue=0,reply=false;
+function render(c,far){
+  const n=Math.ceil(c.dur*SR),out=new Float32Array(n);let ph=0,n1=0,n2=0;
+  for(let i=0;i<n;i++){const p=i/SR/STEP,k=Math.min(c.F.length-1,p|0),m=Math.min(c.F.length-1,k+1),u=p-k,t=i/SR;
+    const f=mix(c.F[k],c.F[m],u)*(1+.006*Math.sin(t*36)),a=mix(c.A[k],c.A[m],u);
+    ph+=2*Math.PI*f/SR;
+    // breath: noise through a resonator that follows the whistle
+    const r=.96,y=(Math.random()*2-1)*.05+2*r*Math.cos(2*Math.PI*f/SR)*n1-r*r*n2;n2=n1;n1=y;
+    out[i]=a*(Math.sin(ph)*.8+Math.sin(2*ph)*.05*(1-far)+y*.22*(1-far*.7))}
+  return out;
+}
+let hall;
+function valley(){if(hall)return hall;const R=ac.sampleRate,n=R*2.4|0,b=ac.createBuffer(2,n,R);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let s=0;for(let i=0;i<n;i++){const t=i/R;s+=((Math.random()*2-1)-s)*.45;d[i]=s*Math.exp(-t*2.6)*(t<.03?0:1)}
+  for(const [t,g] of [[.31,1],[.58+.04*ch,.6],[.97,.35]])for(let i=0;i<R*.011;i++)d[(t*R|0)+i]+=(Math.random()*2-1)*g*Math.exp(-i/(R*.0027))}return hall=b}
+function halt(){queue++;reply=false;$('live').replaceChildren();for(const x of $('steps').children)x.classList.remove('on');say('');if(play){try{play.src.stop(ac.currentTime+.2)}catch{}play.out.gain.setTargetAtTime(0,ac.currentTime,.04);play=null}wake()}
+async function sound(c,done,min=0){
+  halt();const my=queue;
+  ac??=new(window.AudioContext||window.webkitAudioContext)();
+  // iPhone: play even when the ringer switch is on silent; never hang on an interrupted context
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  try{await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,600))])}catch{}
+  if(my!==queue)return;
+  const far=Math.max(min,(+$('km').value-.1)/4.9),data=render(c,far),b=ac.createBuffer(1,data.length,SR);b.getChannelData(0).set(data);
+  const src=ac.createBufferSource(),out=ac.createGain(),lp=ac.createBiquadFilter(),dry=ac.createGain(),wet=ac.createGain(),cv=ac.createConvolver();
+  src.buffer=b;lp.type='lowpass';lp.frequency.value=mix(9000,2700,far);out.gain.value=mix(.3,.13,far);dry.gain.value=mix(1,.55,far);wet.gain.value=mix(.12,.5,far);cv.buffer=valley();
+  src.connect(lp);lp.connect(dry).connect(out);lp.connect(cv).connect(wet).connect(out);out.connect(ac.destination);
+  const t0=ac.currentTime+.06;src.start(t0);play={c,src,out,t0,my};wake();
+  setTimeout(()=>{if(my===queue){play=null;wake();done?.()}},c.dur*1000+320);
+}
+
+/* ---- the mountain ---- */
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,raf=0;
+const seedOf=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9>>>0)/4294967296);
+const hex=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return`rgb(${x.map((v,i)=>Math.round(mix(v,y[i],clamp(t,0,1)))).join()})`};
+let ridges=[];const MAX=6;
+function add(text,quiet){const c=contour(text);if(!c)return null;c.seed=seedOf(text);c.z=quiet?ridges.length:-1;ridges.unshift(c);if(quiet)ridges.forEach((r,i)=>r.z=i);if(ridges.length>MAX)ridges.length=MAX;list();wake();return c}
+const span=c=>{const w=clamp(c.dur/2.2,.42,1)*.76;return W<600?[.57-w*.52,w*1.04]:[.55-w/2,w]};
+const geo=z=>({base:H*(.83-.082*z+.003*z*z),amp:H*.27*Math.pow(.84,z)});
+function high(c,x){ // 0..1 height of ridge c at screen fraction x
+  const[s,w]=span(c),u=(x-s)/w,n=c.H.length,wob=.05*Math.sin(x*17+c.seed%9)+.03*Math.sin(x*41+c.seed%5);
+  if(u>=0&&u<=1){const p=u*(n-1),k=p|0;return mix(c.H[k],c.H[Math.min(n-1,k+1)],p-k)}
+  const d=u<0?-u*w:(u-1)*w,e=u<0?c.H[0]:c.H[n-1];return Math.max(.02,mix(e,.16+wob,1-Math.exp(-d*14)))}
+const crest=(c,x)=>{const q=geo(c.z);return q.base-q.amp*high(c,x)};
+function person(x,y,s,whistling,ink,up){
+  g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=ink;
+  g.beginPath();g.moveTo(-15,0);g.quadraticCurveTo(-13,-34,-10,-56);g.quadraticCurveTo(0,-64,10,-56);g.quadraticCurveTo(14,-32,16,0);g.fill();
+  g.strokeStyle=ink;g.lineWidth=6.5;g.lineCap=g.lineJoin='round';
+  g.beginPath();if(whistling){g.moveTo(5,-54);g.lineTo(23,-51);g.lineTo(12,-69)}else{g.moveTo(-7,-54);if(up){g.lineTo(-23,-51);g.lineTo(-11,-68)}else{g.lineTo(-20,-72);g.lineTo(-17,-90)}}g.stroke();
+  g.fillStyle='#e8b48c';g.beginPath();g.ellipse(whistling?3:-2,-73,9,10.5,0,0,7);g.fill();
+  g.fillStyle='#d2203e';if(whistling){g.beginPath();g.moveTo(8,-82);g.quadraticCurveTo(0,-92,-9,-80);g.quadraticCurveTo(-13,-68,-12,-52);g.quadraticCurveTo(-2,-56,-1,-66);g.quadraticCurveTo(-1,-78,8,-82);g.fill();g.fillRect(-12,-34,25,5);g.fillStyle='#fff';g.fillRect(-12.5,-28,26,3)}
+  else{g.fillStyle=ink;g.beginPath();g.moveTo(-15,-78);g.quadraticCurveTo(-4,-90,9,-81);g.lineTo(8,-76);g.closePath();g.fill();g.fillStyle='#d2203e';g.fillRect(-11,-58,21,6)}g.restore()}
+function bird(x,y,t){const f=calm.matches?.5:Math.sin(t*26);g.save();g.translate(x,y);g.fillStyle='#cf1f3c';g.beginPath();g.moveTo(-15,1);g.quadraticCurveTo(-3,-7,7,-5);g.lineTo(14,-2);g.quadraticCurveTo(4,7,-15,1);g.fill();
+  g.beginPath();g.moveTo(-3,-3);g.quadraticCurveTo(-9,-12-10*f,-15,-15*f-3);g.quadraticCurveTo(0,-10*f,4,-2);g.fill();g.restore()}
+function draw(){
+  if(!W||!H)return;
+  const th=document.documentElement.dataset.theme,dk=th?th==='dark':night.matches;
+  const P=dk?{s0:'#071d24',s1:'#2f6660',near:'#0a3325',far:'#3b7168',fog:'#4b8278',sun:'#f3ead0',hill:'#04190f',bush:'#0c3a24',ink:'#020c08'}:{s0:'#ffc98f',s1:'#fff2dd',near:'#12583e',far:'#c3d8ae',fog:'#fff1d9',sun:'#fffaf0',hill:'#0b3a2a',bush:'#1f6b45',ink:'#08261b'};
+  let a=g.createLinearGradient(0,0,0,H*.7);a.addColorStop(0,P.s0);a.addColorStop(1,P.s1);g.fillStyle=a;g.fillRect(0,0,W,H);
+  const mr=Math.min(W,H)*.085,mx=W*(W<600?.88:.74),my=H*.31;g.fillStyle=P.sun;g.beginPath();if(dk){g.arc(mx,my,mr,-1.1,1.9);g.quadraticCurveTo(mx+mr*.62,my+mr*.1,mx+mr*Math.cos(-1.1),my+mr*Math.sin(-1.1))}else g.arc(mx,my,mr,0,7);g.fill();
+  const km=+$('km').value,at=Math.round((km-.1)/4.9*(ridges.length-1)),step=W>900?3:2;
+  for(let i=ridges.length-1;i>=0;i--){const c=ridges[i],q=geo(c.z),d=clamp(c.z/5,0,1),col=hex(P.near,P.far,Math.pow(d,.75));
+    const r=rnd(c.seed);
+    if(c.z<3.5){g.fillStyle=col;g.beginPath();const th=H*.034*Math.pow(.72,Math.max(0,c.z));for(let x=-5;x<W+5;x+=th*(.32+r()*.75)){const y=crest(c,x/W)+3,h=th*(.45+r()*.75);g.moveTo(x-h*.24,y);g.lineTo(x,y-h);g.lineTo(x+h*.24,y)}g.fill()}
+    g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+step;x+=step)g.lineTo(x,crest(c,x/W));g.lineTo(W,H);g.closePath();
+    a=g.createLinearGradient(0,q.base-q.amp,0,q.base+H*.09);a.addColorStop(0,col);a.addColorStop(.45,col);a.addColorStop(1,hex(P.near,P.fog,.28+.72*Math.pow(d,.6)));g.fillStyle=a;g.fill();
+    if(dk&&c.z<4){g.fillStyle='#ffd27a';for(let k=0;k<4;k++){const x=.12+r()*.8,s=Math.max(1.5,4-c.z*.7);g.fillRect(x*W,crest(c,x)+H*.05+r()*H*.03,s,s)}}
+    if(i===at){const x=.93;const k=Math.max(.2,H/620*mix(.66,.2,at/5)),y=crest(c,x)+3;person(x*W,y,k,false,P.ink,reply);if(reply){g.font='700 20px Kufam,sans-serif';g.textAlign='right';g.fillStyle=dk?'#fff':P.ink;g.fillText('Tamam!',Math.min(W-10,x*W+24),y-100*k-8)}}
+  }
+  const now=ridges.includes(play?.c)?play.c:null;
+  if(now){const[s,w]=span(now),u=clamp((ac.currentTime-play.t0)/now.dur,0,1),e=s+w*u;
+    g.strokeStyle='#e0243f';g.lineWidth=mix(5,3,now.z/5);g.lineJoin=g.lineCap='round';g.beginPath();for(let x=s;x<=e;x+=.002)g.lineTo(x*W,crest(now,x));g.stroke();
+    bird(e*W,crest(now,e)-20,ac.currentTime)}
+  const f=ridges[0];
+  if(f&&f.z>-.6){const[s,w]=span(f),gap=w*W/Math.max(6,f.marks.length),fs=clamp(gap*1.05,11,25),xs=f.marks.map(m=>(s+w*m[1]/f.dur)*W);g.font=`700 ${fs}px Kufam,sans-serif`;g.textAlign='center';g.globalAlpha=clamp(1-Math.abs(f.z)*1.5,0,1);
+    const u=now===f?(ac.currentTime-play.t0):-1;
+    for(let k=0;k<4;k++)for(let i=1;i<xs.length;i++){const o=(fs*.82-(xs[i]-xs[i-1]))/2;if(o>0){xs[i-1]-=o;xs[i]+=o}}
+    for(const[i,[ch,t]]of f.marks.entries()){const x=xs[i]/W;g.fillStyle=u>=t?'#ffd9a6':'#fff';let y=0;for(let k=-3;k<=3;k++)y=Math.max(y,crest(f,x+k*fs*.12/W));g.fillText(ch,x*W,y+fs*1.15)}g.globalAlpha=1}
+  // near slope with tea bushes, and the whistler
+  const slope=x=>H*(.80+.15*(1-Math.exp(-x*5.5))-.035*Math.max(0,x-.72)/.28);
+  const R=rnd(5);for(const[off,co]of[[0,P.bush],[.03,P.hill]]){g.fillStyle=co;g.beginPath();const b=clamp(H*.026,10,18);for(let x=-10;x<W+20;x+=b*1.25){const y=slope(x/W)+off*H+4;g.moveTo(x+b,y);g.arc(x,y,b*(.8+R()*.35),0,7)}g.fill();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+6;x+=6)g.lineTo(x,slope(x/W)+off*H+2);g.lineTo(W,H);g.fill()}
+  const px=clamp(W*.075,34,110);person(px,slope(px/W)+4,H/620*1.25,true,P.ink);
+}
+function tick(){raf=0;let mv=ridges.includes(play?.c);ridges.forEach((r,i)=>{const d=i-r.z;if(Math.abs(d)>.004&&!calm.matches){r.z+=d*.075;mv=true}else r.z=i});draw();if(mv)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);if(W&&H)draw()});ro.observe(cv);
+const mo=new MutationObserver(wake);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});night.addEventListener('change',wake);document.fonts?.ready.then(wake);
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=e.clientY-r.top,c=ridges.find(q=>y>=crest(q,x)-8);if(c)speak(c)};
+
+/* ---- controls ---- */
+const say=t=>$('msg').textContent=t;
+function speak(c,done){sound(c,()=>{if(done)return done();
+  const my=queue,real=+$('km').value*1000/343,wait=Math.min(3,real);say(T('Ses vadiyi geçiyor…','The sound is crossing the valley…')+(real>3?T(' Bekleyişi 3 saniyeye kısalttım.',' The wait is cut to 3 seconds here.'):''));
+  setTimeout(()=>{if(my!==queue)return;const a=one('Tamam');sound(a,()=>{say(T('Bir sırta dokun, yeniden duy.','Tap any ridge to hear it again.'));const m=queue;setTimeout(()=>{if(m===queue){reply=false;wake()}},1500)},.75);reply=true;say(T('Karşıdan cevap: Tamam!','The answer comes back: Tamam! (OK!)'));wake()},wait*1000)});say(T('Islıklanıyor: ','Whistling: ')+c.text)}
+const GL={'Yağmur geliyor, eve dön':'Rain is coming, come home','Çay hazır, gel':'Tea is ready, come','Neredesin?':'Where are you?','Seni özledim':'I missed you','İnekler kaçtı yine':'The cows ran off again','Sis iniyor':'Fog is coming down'};
+function gloss(){const m=GL[$('say').value.trim()];$('gloss').textContent=T('Hangi dilde yazarsan yaz, Latin harflerini Türkçe gibi okur.',(m?`Means “${m}”. `:'')+'Type in any language with Latin letters. It is read as if it were Turkish.')}
+function list(){$('list').replaceChildren(...ridges.map(c=>{const b=document.createElement('button');b.type='button';b.className='soft';b.textContent=c.text+(lang==='en'&&GL[c.text]?` (${GL[c.text]})`:'');b.onclick=()=>speak(c);return b}));$('undo').disabled=ridges.length<2;save()}
+$('f').onsubmit=e=>e.preventDefault();
+$('say').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('go').click()}};
+$('go').onclick=()=>{const t=$('say').value.trim();if(!t)return say(T('Önce bir şey yaz.','Write something first.'));
+  const c=ridges[0]?.text===t?ridges[0]:add(t);c?speak(c):say(T('Islıklanacak harf bulamadım. Latin harfleriyle dene.','No letters to whistle there. Try the Latin alphabet.'))};
+$('undo').onclick=()=>{if(ridges.length<2)return;halt();const c=ridges.shift();const v=$('say').value.trim(),keep=!v||v===c.text||ridges.some(q=>q.text===v);if(keep)$('say').value=c.text;gloss();list();wake();say(keep?T('Kaldırıldı. Cümle kutuda duruyor.','Removed. The sentence is still in the box.'):T('Kaldırıldı.','Removed.'))};
+$('all').onclick=()=>{const a=[...ridges].reverse(),go=()=>{const c=a.shift();c?speak(c,go):say(T('Dağ sustu.','The mountain is quiet.'))};go()};
+$('stop').onclick=()=>{halt();say('')};
+function dist(){const k=+$('km').value,n=(v,d)=>v.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});$('kmo').textContent=n(k,1)+' km';const s=n(k*1000/343,1);$('late').textContent=T(`Ses oraya ${s} saniyede varır.`,`Sound takes ${s} seconds to get there.`);wake()}
+$('km').oninput=()=>{dist();save()};
+
+const path=c=>{let d='M0 100';const n=c.H.length;for(let i=0;i<n;i+=2)d+=`L${(i/(n-1)*300).toFixed(1)} ${(94-c.H[i]*84).toFixed(1)}`;return`<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L300 100Z"/></svg>`};
+const one=v=>{const c=contour(v);c.text=v;return c};
+$('steps').innerHTML=Object.entries(V).map(([v,f])=>`<button type="button" data-v="${v}" style="height:${Math.round((f-900)/2000*100)}%">${v}</button>`).join('');
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;sound(one(b.dataset.v),()=>b.classList.remove('on'));b.classList.add('on')};
+function cons(){$('cons').innerHTML=[['apa',T('p dudakta kapanır: ses alçalır, kesilir.','p closes at the lips: the pitch dips, then cuts.')],['ata',T('t dişte kapanır: ses tırmanır, kesilir.','t closes at the teeth: the pitch climbs, then cuts.')],['aya',T('y’de dil yaklaşır ama kapanmaz: ses tırmanır, kesilmez.','For y the tongue comes close but never shuts: the pitch climbs without a cut.')]].map(([w,t])=>`<button type="button" data-w="${w}">${path(one(w))}<b lang="tr">${w}</b>${t}</button>`).join('')}
+$('cons').onclick=e=>{const b=e.target.closest('button');if(b)sound(one(b.dataset.w))};
+
+/* ---- listening game ---- */
+const Q=[['Çay hazır, gel','Tea is ready, come'],['Neredesin?','Where are you?'],['Yağmur geliyor','Rain is coming'],['İnekler kaçtı','The cows ran off'],['Fındık topla','Pick the hazelnuts'],['Bugün düğün var','There is a wedding today'],['Yol kapandı','The road is closed'],['Kim o?','Who is it?'],['Sis iniyor','Fog is coming down'],['Su getir','Bring water'],['Köprü yıkıldı','The bridge fell'],['Bizi bekle','Wait for us'],['Oğlun oldu','You have a son'],['Seni özledim','I missed you']];
+let set=[],ans=0,done=false,hint=false,won=0,tot=0,heard=false,picked=-1;
+function round(){const p=[...Q],old=set[ans]?.[0];set=[];while(set.length<3){const q=p.splice(Math.random()*p.length|0,1)[0];if(q[0]!==old)set.push(q)}ans=Math.random()*3|0;done=hint=heard=false;picked=-1;opts()}
+function opts(){$('opts').innerHTML=set.map((q,i)=>`<button type="button" data-i="${i}" class="${done?(i===ans?'yes':'no'):''}"><span><b lang="tr">${q[0]}</b>${lang==='tr'?'':`<small>${q[1]}</small>`}<em>${!done?'':i===ans?T('Söylenen buydu','This was it'):i===picked?T('Senin seçimin','Your pick'):''}</em></span>${done||hint?path(one(q[0])):''}</button>`).join('');
+  $('hint').hidden=done||hint;$('score').textContent=tot?T(`${tot} ıslıktan ${won} doğru`,`${won} of ${tot} right`):''}
+function hearIt(){const c=one(set[ans][0]);sound(c);$('live').innerHTML=path(c).replace('L300 100Z','').replace('M0 100L','M');const v=$('live').firstChild;v.style.width='100%';if(!calm.matches)v.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:c.dur*1000,delay:60,fill:'backwards'})}
+$('hear').onclick=()=>{heard=true;opts();hearIt()};
+$('hint').onclick=()=>{hint=true;opts();$('opts').children[0].focus()};
+$('next').onclick=()=>{halt();round();$('hear').click()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(done)return sound(one(set[i][0]));if(!heard){$('score').textContent=T('Önce Dinle’ye bas.','Press Listen first.');return}
+  done=true;picked=i;tot++;if(i===ans)won++;opts();save();$('opts').children[i].focus();hearIt()};
+
+/* ---- language, start, reload ---- */
+const tr=new Map([...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent]));
+function speakLang(){document.documentElement.lang=lang;for(const[e,t]of tr)e.textContent=lang==='tr'?t:e.dataset.en;$('lang').textContent=lang==='tr'?'English':'Türkçe';$('say').setAttribute('aria-label',T('Islıklanacak cümle','Sentence to whistle'));cv.setAttribute('aria-label',T('Cümlelerin ıslık ezgisinden oluşan sisli dağ sırtları','Misty mountain ridges shaped by the whistled melody of each sentence'));say(T('Islıkla’ya bas. Sesin açık olsun.','Press Whistle it, with your sound on.'));cons();opts();dist();list();gloss()}
+$('lang').onclick=()=>{lang=lang==='tr'?'en':'tr';try{localStorage.setItem('daga-lang',lang)}catch{}speakLang()};
+let ready=false;
+const state=()=>({r:ridges.map(c=>c.text),say:$('say').value,km:$('km').value,won,tot});
+function save(){if(!ready)return;window.claude?.hot?.snapshot?.(state);try{localStorage.setItem('daga-mountain',JSON.stringify(state()))}catch{}}
+$('say').addEventListener('input',()=>{gloss();save()});
+function start(d){if(!d?.r)try{d=JSON.parse(localStorage.getItem('daga-mountain'))}catch{}d=d||{};const r=Array.isArray(d.r)&&d.r.length?d.r:['Yağmur geliyor, eve dön','Çay hazır, gel','Neredesin?','Seni özledim','İnekler kaçtı yine','Sis iniyor'];ridges=[];[...r].reverse().forEach(t=>add(String(t).slice(0,44),true));if(d.say!=null)$('say').value=d.say;if(d.km)$('km').value=d.km;won=d.won|0;tot=d.tot|0;round();speakLang();ready=true;save()}
+start();
+/* ---- phone and web: links that carry a sentence, install, offline ---- */
+function arrive(){let t='';try{t=decodeURIComponent((location.hash.match(/^#c=(.+)/)||[])[1]||'').slice(0,44).trim()}catch{}
+  if(!t||!contour(t))return;history.replaceState(null,'',location.pathname);halt();if(ridges[0]?.text!==t)add(t);$('say').value=t;gloss();save();say(T('Sana bir ıslık geldi. Islıkla’ya bas, duy.','Someone sent you a whistle. Press Whistle it to hear it.'))}
+arrive();addEventListener('hashchange',arrive);
+$('share').onclick=async()=>{const t=$('say').value.trim(),url=location.origin+location.pathname+(t&&contour(t)?'#c='+encodeURIComponent(t):''),text=T('Sana dağdan bir ıslık gönderdim.','I sent you a whistle from the mountain.');
+  if(navigator.share){try{await navigator.share({title:T('Dağa söyle','Tell the mountain'),text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say(T('Bağlantı kopyalandı. Mesaja yapıştır.','Link copied. Paste it in a message.'))}catch{say(url)}};
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('put').hidden=false});
+$('put').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('put').hidden=true};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
